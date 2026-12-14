@@ -100,6 +100,9 @@ if (BLAS_FOUND)
     endif()
 
     target_link_libraries     (ggml-blas PRIVATE ${BLAS_LIBRARIES})
+    if (CMAKE_SYSTEM_NAME MATCHES "OS400")
+        target_link_libraries(ggml-blas PRIVATE Threads::Threads)
+    endif()
     target_include_directories(ggml-blas SYSTEM PRIVATE ${BLAS_INCLUDE_DIRS})
 else()
     message(FATAL_ERROR "BLAS not found, please refer to "
